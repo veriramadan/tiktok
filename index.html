@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050707">
+  <meta name="description" content="TIKTOK ANALYZER By Gavinka²² — analisis informasi video TikTok.">
+  <title>TIKTOK ANALYZER By Gavinka²²</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8 9 20l23 12 23-12L32 8Zm-23 22 23 12 23-12M9 42l23 12 23-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1>TIKTOK ANALYZER</h1>
+      <div class="brand-sub">BY GAVINKA²²</div>
+      <div class="tagline">DIRECT&nbsp;&nbsp; TIKTOK&nbsp;&nbsp; ANALYSIS</div>
+    </header>
+
+    <main>
+      <form id="analyzeForm" class="search-area">
+        <label class="url-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg>
+          <input id="videoUrl" type="url" placeholder="Tempel link video TikTok di sini..." autocomplete="url" required>
+        </label>
+        <button id="analyzeBtn" class="primary-btn" type="submit">GET MEDIA</button>
+        <p class="hint" id="status" role="status">Tempel tautan TikTok publik untuk mulai analisis.</p>
+      </form>
+
+      <section id="result" class="panel hidden" aria-live="polite">
+        <div class="profile-card">
+          <div class="avatar" id="avatar">G²</div>
+          <div class="profile-name" id="authorName">Akun TikTok</div>
+          <div class="muted" id="authorHandle">@username</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-icon">◉</span><strong id="views">—</strong><small>VIEWS</small></div>
+          <div class="stat"><span class="stat-icon">♡</span><strong id="likes">—</strong><small>LIKES</small></div>
+          <div class="stat"><span class="stat-icon">▢</span><strong id="comments">—</strong><small>COMMENTS</small></div>
+          <div class="stat"><span class="stat-icon">↗</span><strong id="shares">—</strong><small>SHARES</small></div>
+          <div class="stat"><span class="stat-icon">♧</span><strong id="saves">—</strong><small>SAVES</small></div>
+          <div class="stat"><span class="stat-icon">⇩</span><strong id="downloads">—</strong><small>DOWNLOADS</small></div>
+        </div>
+        <p class="disclaimer">Statistik interaksi tidak disediakan oleh endpoint gratis TikTok oEmbed, jadi ditampilkan sebagai “—” dan tidak dibuat-buat.</p>
+
+        <div class="detail-card">
+          <div class="section-label">▤ VIDEO DETAILS <span class="id-pill">FREE API</span></div>
+          <div class="detail-row"><span>▣ Judul</span><b id="videoTitle">—</b></div>
+          <div class="detail-row"><span>◎ Kreator</span><b id="videoAuthor">—</b></div>
+          <div class="detail-row"><span>⌁ Sumber data</span><b>TikTok oEmbed</b></div>
+          <div class="detail-row"><span>◷ Status</span><b class="accent">Metadata publik</b></div>
+        </div>
+
+        <div class="media-card">
+          <div class="section-label">▣ VIDEO PREVIEW</div>
+          <div class="preview-row">
+            <img id="thumbnail" alt="Thumbnail video TikTok" src="" class="thumb hidden">
+            <div class="preview-copy"><strong id="previewTitle">Video TikTok</strong><span id="previewAuthor">—</span><small class="accent">Pratinjau metadata</small></div>
+          </div>
+          <a id="openVideo" class="outline-btn" href="#" target="_blank" rel="noopener noreferrer">↗ Buka Video di TikTok</a>
+        </div>
+
+        <div class="media-card">
+          <div class="section-label">♫ SOUND</div>
+          <div class="sound-row"><div class="sound-icon">♫</div><div><strong>Audio dari video</strong><span class="muted">Pemutaran dan unduhan audio tidak tersedia melalui oEmbed.</span></div></div>
+          <button class="secondary-btn" id="soundInfo" type="button">Informasi API Audio</button>
+        </div>
+      </section>
+
+      <section id="historyPanel" class="panel history-panel">
+        <div class="history-head"><div class="section-label">◷ RIWAYAT ANALISIS</div><button id="clearHistory" class="text-btn" type="button">Hapus</button></div>
+        <div id="historyList" class="history-list"><div class="empty">Belum ada riwayat analisis.</div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-tab="home" type="button"><span>◈</span><small>HOME</small></button>
+      <button class="nav-item" data-tab="history" type="button"><span>▤</span><small>HISTORY</small></button>
+      <button class="add-btn" id="focusInput" type="button" aria-label="Analisis baru">＋</button>
+      <button class="nav-item" data-tab="download" type="button"><span>▣</span><small>MEDIA</small></button>
+      <button class="nav-item" data-tab="profile" type="button"><span>◯</span><small>ABOUT</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
